@@ -1,0 +1,40 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name = "Geese Howard"
+displayname = "Geese Howard.HWK"
+versiondate = 11,09,2003
+mugenversion = 04,14,2001
+author = "Yo_Hawk"
+pal.defaults = 1,3,4,2,6,2,7
+
+[Files]
+sprite = geese.sff
+anim = geese.air
+sound = geese.snd
+cmd = geese.cmd
+cns = geese.cns
+stcommon = common1.cns
+st = geese.cns
+st2 = Geese_AI.cns
+st3 = Helper.cns
+st4 = Config.cns
+pal1 = geese01.act
+pal2 = geese02.act
+pal3 = geese03.act
+pal4 = geese04.act
+pal5 = geese05.act
+pal6 = geese06.act
+pal7 = geese07.act
+pal8 = geese08.act
+pal9 = geese09.act
+pal10 = geese10.act
+pal11 = geese11.act
+pal12 = geese12.act
+
+[Arcade]
+intro.storyboard = D:\MUGEN\extrastuff\add-ons\Intros&Endings\kof96intro\kof96intro.def
+ending.storyboard = end\BOSS96.def

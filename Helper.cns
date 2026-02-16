@@ -1,0 +1,1298 @@
+;-----------------------------------------------------------------------------
+[Statedef 6500]
+ctrl = 0
+anim = 8999
+movetype = A
+
+[State 6500, Assert]
+type = NotHitBy
+trigger1 = 1
+Value = SCA
+ignorehitpause = 1
+under = 1
+
+[State 6500, ï∂éö]
+type = Explod
+trigger1 = Teamside = 1
+trigger1 = !Time
+anim = 6500
+ID = 6500
+pos = 55,111
+postype = Left
+facing = 1
+bindtime = -1
+sprpriority = 20
+ownpal = 1
+ontop = 1
+removeongethit = 0
+supermovetime = 60
+pausemovetime = 60
+ignorehitpause = 1
+persistent = 0
+
+[State 6500, ï∂éö]
+type = Explod
+trigger1 = Teamside = 2
+trigger1 = !Time
+anim = 6501
+ID = 6500
+pos = -55,111
+postype = right
+facing = 1
+bindtime = -1
+sprpriority = 20
+ownpal = 1
+ontop = 1
+removeongethit = 0
+supermovetime = 60
+pausemovetime = 60
+ignorehitpause = 1
+persistent = 0
+
+[State 6500, Assert]
+type = envshake
+triggerAll = p2movetype = H
+trigger1 = Parent, movehit
+Trigger2 = projhit = 1
+time = 5
+ampl = -6
+ignorehitpause = 1
+persistent = 0
+
+[State 6500, DestroySelf]
+type = DestroySelf
+triggerall = NumExplod(6500) = 0
+trigger1 = p2movetype != A && p2movetype != H
+trigger2 = p2movetype = H
+trigger2 = p2Statetype != A
+trigger3 = RoundState != 2
+trigger4 = Parent, movetype = H
+ignorehitpause = 1
+
+;-------------------------------------------------------------------------------
+;(HELPER)ÉQÅ[ÉW
+[Statedef 7500]
+type = A
+ctrl = 0
+anim = 8999
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 10
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+flag2 = invisible
+ignorehitpause = 1
+
+;---------------------[ìßâﬂ]
+[state a]
+type = null;Trans
+trigger1 = 1
+trans = addalpha
+alpha = 256, 256
+
+;---------------------[]
+[state -2,a];ÉQÅ[ÉWòga
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = numexplod(7501) = 0
+anim = 7501
+id = 7501
+postype = back
+bindtime = -1
+pos = 36,230
+sprpriority = 98
+removetime = -1
+ownpal = 1
+ontop = 1
+
+[state -2,a];ÉQÅ[ÉWòga
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = numexplod(7501) = 0
+anim = 7501
+id = 7501
+postype = back
+bindtime = -1
+pos = 36,230
+sprpriority = 98
+removetime = -1
+ownpal = 1
+facing = 1
+ontop = 1
+
+[state -2,a];ÉQÅ[ÉWògb
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = numexplod(7502) = 0
+anim = 7502
+id = 7502
+postype = back
+bindtime = -1
+pos = 36,230
+sprpriority = 98
+removetime = -1
+ownpal = 1
+ontop = 1
+trans = addalpha
+alpha = 250,130
+
+[state -2,a];ÉQÅ[ÉWògb
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = numexplod(7502) = 0
+anim = 7502
+id = 7502
+postype = back
+bindtime = -1
+pos = 36,230
+sprpriority = 98
+removetime = -1
+ownpal = 1
+facing = 1
+ontop = 1
+trans = addalpha
+alpha = 250,130
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+id = 7501
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+id = 7502
+
+;---------------------[ÉQÅ[ÉWó ]
+[state -2,a];ÉQÅ[ÉWó 
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = power < 5000;numexplod(7520) = 0
+anim = 7520+floor(power*0.001)
+id = 7520
+postype = left
+bindtime = -1
+pos = 36,230
+sprpriority = 97
+;removetime = -1
+ownpal = 1
+ontop = 1
+
+[state -2,a];ÉQÅ[ÉWó 
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = power < 5000;numexplod(7520) = 0
+anim = 7520+ floor(power*0.001)
+id = 7520
+postype = right
+bindtime = -1
+pos = -36,230
+sprpriority = 97
+;removetime = -1
+ownpal = 1
+facing = -1
+ontop = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+id = 7520
+
+[state a]
+type = ModifyExplod
+trigger1 = 1
+ID = 7520
+scale = power * 0.001 - floor(power*0.001),1
+
+[state -2,a];ÉQÅ[ÉWêî0
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = power >= 0
+trigger1 = power < 1000
+trigger1 = numexplod(7510) = 0
+anim = 7510
+id = 7510
+postype = back
+bindtime = -1
+pos = 17,230
+sprpriority = 97
+;removetime = -1
+ownpal = 1
+ontop = 1
+
+[state -2,a];ÉQÅ[ÉWêî0
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = power >= 0
+trigger1 = power < 1000
+trigger1 = numexplod(7510) = 0
+anim = 7510
+id = 7510
+postype = back
+bindtime = -1
+pos = 16,230
+sprpriority = 97
+;removetime = -1
+facing = -1
+ownpal = 1
+ontop = 1
+
+[state -2,a];ÉQÅ[ÉWêî1
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = power >= 1000
+trigger1 = power < 2000
+trigger1 = numexplod(7511) = 0
+anim = 7511
+id = 7511
+postype = back
+bindtime = -1
+pos = 17,230
+sprpriority = 97
+;removetime = -1
+ownpal = 1
+ontop = 1
+
+[state -2,a];ÉQÅ[ÉWêî1
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = power >= 1000
+trigger1 = power < 2000
+trigger1 = numexplod(7511) = 0
+anim = 7511
+id = 7511
+postype = back
+bindtime = -1
+pos = 16,230
+sprpriority = 97
+;removetime = -1
+facing = -1
+ownpal = 1
+ontop = 1
+
+[state -2,a];ÉQÅ[ÉWêî2
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = power >= 2000
+trigger1 = power < 3000
+trigger1 = numexplod(7512) = 0
+anim = 7512
+id = 7512
+postype = back
+bindtime = -1
+pos = 17,230
+sprpriority = 97
+;removetime = -1
+ownpal = 1
+ontop = 1
+
+[state -2,a];ÉQÅ[ÉWêî2
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = power >= 2000
+trigger1 = power < 3000
+trigger1 = numexplod(7512) = 0
+anim = 7512
+id = 7512
+postype = back
+bindtime = -1
+pos = 16,230
+sprpriority = 97
+;removetime = -1
+facing = -1
+ownpal = 1
+ontop = 1
+
+[state -2,a];ÉQÅ[ÉWêî3
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = power >= 3000
+trigger1 = power < 4000
+trigger1 = numexplod(7513) = 0
+anim = 7513
+id = 7513
+postype = back
+bindtime = -1
+pos = 17,230
+sprpriority = 97
+;removetime = -1
+ownpal = 1
+ontop = 1
+
+[state -2,a];ÉQÅ[ÉWêî3
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = power >= 3000
+trigger1 = power < 4000
+trigger1 = numexplod(7513) = 0
+anim = 7513
+id = 7513
+postype = back
+bindtime = -1
+pos = 16,230
+sprpriority = 97
+;removetime = -1
+facing = -1
+ownpal = 1
+ontop = 1
+
+[state -2,a];ÉQÅ[ÉWêî4
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = power >= 4000
+trigger1 = power < 5000
+trigger1 = numexplod(7514) = 0
+anim = 7514
+id = 7514
+postype = back
+bindtime = -1
+pos = 17,230
+sprpriority = 97
+;removetime = -1
+ownpal = 1
+ontop = 1
+
+[state -2,a];ÉQÅ[ÉWêî4
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = power >= 4000
+trigger1 = power < 5000
+trigger1 = numexplod(7514) = 0
+anim = 7514
+id = 7514
+postype = back
+bindtime = -1
+pos = 16,230
+sprpriority = 97
+;removetime = -1
+facing = -1
+ownpal = 1
+ontop = 1
+
+[state -2,a];ÉQÅ[ÉWêî5
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = power >= 5000
+trigger1 = power < 6000
+trigger1 = numexplod(7515) = 0
+anim = 7515
+id = 7515
+postype = back
+bindtime = -1
+pos = 17,230
+sprpriority = 97
+;removetime = -1
+ownpal = 1
+ontop = 1
+
+[state -2,a];ÉQÅ[ÉWêî5
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = power >= 5000
+trigger1 = power < 6000
+trigger1 = numexplod(7515) = 0
+anim = 7515
+id = 7515
+postype = back
+bindtime = -1
+pos = 16,230
+sprpriority = 97
+;removetime = -1
+facing = -1
+ownpal = 1
+ontop = 1
+
+[state a];0
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = power >= 1000
+id = 7510
+
+[state a];1
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = power >= 2000
+trigger3 = power < 1000
+id = 7511
+
+[state a];2
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = power >= 3000
+trigger3 = power < 2000
+id = 7512
+
+[state a];3
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = power >= 4000
+trigger3 = power < 3000
+id = 7513
+
+[state a];4
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = power >= 5000
+trigger3 = power < 4000
+id = 7514
+
+[state a];5
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = power >= 6000
+trigger3 = power < 5000
+id = 7515
+
+[state -2,a];MAX
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = power >= 5000
+trigger1 = numexplod(7525) = 0
+anim = 7525
+id = 7525
+postype = left
+bindtime = -1
+pos = 36,230
+sprpriority = 97
+removetime = -1
+ownpal = 1
+ontop = 1
+
+[state -2,a];MAX
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = power >= 5000
+trigger1 = numexplod(7525) = 0
+anim = 7526
+id = 7525
+postype = right
+bindtime = -1
+pos = -36,230
+sprpriority = 97
+removetime = -1
+ownpal = 1
+facing = -1
+ontop = 1
+
+[state a]
+type = removeexplod
+trigger1 = power < 5000
+id = 7525
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+id = 7525
+
+
+;\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+;---------------------------------------------------------------------------
+;(HELPER)MAXÉQÅ[ÉW
+[Statedef 7550]
+type = A
+ctrl = 0
+anim = 8999
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 10
+
+;---------------------[]
+[state a]
+type = varset
+trigger1 = time = 0
+v = 1
+value = 0
+
+[state a]
+type = changestate
+triggerall = root,movetype != H
+trigger1 = root,stateno = 900
+trigger2 = root,var(15) = 900
+value = 7551
+
+;---------------------------------------------------------------------------
+;(HELPER)MAXÉQÅ[ÉW
+[Statedef 7551]
+type = A
+ctrl = 0
+anim = 8999
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 10
+
+;---------------------[ìßâﬂ]
+[state a]
+type = null;Trans
+trigger1 = 1
+trans = addalpha
+alpha = 256, 256
+
+;---------------------[]
+[state -2,a];ÉQÅ[ÉWòga
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = numexplod(7530) = 0
+anim = 7530
+id = 7530
+postype = back
+bindtime = -1
+pos = 56,221
+sprpriority = 996
+removetime = -1
+ownpal = 1
+;ontop = 1
+
+[state -2,a];ÉQÅ[ÉWòga
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = numexplod(7530) = 0
+anim = 7531
+id = 7530
+postype = back
+bindtime = -1
+pos = 56,221
+sprpriority = 996
+removetime = -1
+ownpal = 1
+facing = 1
+;ontop = 1
+
+[state a]
+type = ModifyExplod
+trigger1 = time <= 33
+ID = 7530
+scale = 1,var(1)*0.01
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+id = 7530
+
+;---------------------[]
+[state a]
+type = varset
+trigger1 = time = 0
+v = 1
+value = 0
+
+[state a]
+type = varadd
+trigger1 = time <= 4
+v = 1
+value = 20
+
+[state a]
+type = varset
+trigger1 = time = 5
+v = 1
+value = 100
+
+[state a]
+type = varadd
+trigger1 = time >= 27
+v = 1
+value = -20
+
+[state a]
+type = varset
+trigger1 = time = 32
+v = 1
+value = 100
+
+;---------------------[]
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+flag2 = invisible
+
+;---------------------[ÉQÅ[ÉWó ]
+[state -2,a];ÉQÅ[ÉWó 
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = time >= 32
+anim = 7532
+id = 7532
+postype = left
+bindtime = -1
+pos = 56,221
+sprpriority = 997
+;removetime = -1
+ownpal = 1
+;ontop = 1
+
+[state -2,a];ÉQÅ[ÉWó 
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = time >= 32
+anim = 7532
+id = 7532
+postype = right
+bindtime = -1
+pos = -56,221
+sprpriority = 997
+;removetime = -1
+ownpal = 1
+facing = -1
+;ontop = 1
+
+[state a]
+type = ModifyExplod
+trigger1 = 1
+ID = 7532
+scale = root,var(15) * 0.001112,1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+id = 7532
+
+;---------------------[]
+[state a]
+type = removeexplod
+trigger1 = root,var(15) = 0
+id = 7530
+
+[state a]
+type = removeexplod
+trigger1 = root,var(15) = 0
+id = 7532
+
+[state a]
+type = changestate
+trigger1 = root,var(15) = 0
+value = 7550
+
+;-------------------------------------------------------------------------------
+[Statedef 8010]
+type = A
+ctrl = 0
+anim = 8999
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 7
+
+[State 8101, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+flag2 = invisible
+ignorehitpause = 1
+
+[State AssertSpecial]
+type = AssertSpecial
+trigger1 = matchover
+trigger1 = winko
+flag = nomusic
+ignorehitpause = 1
+
+[state a]
+type = bindtoroot
+trigger1 = 1
+pos = 0,0
+
+[state a]
+type = changestate
+trigger1 = winko
+value = 8011
+
+;----------------------------------------------------------------------------
+;(HELPER)ÇjÇnèüóòââèoÅEí èÌ
+[Statedef 8011]
+type = A
+ctrl = 0
+anim = 8999
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 7
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+flag2 = invisible
+ignorehitpause = 1
+
+;---------------------[à⁄ìÆä÷åW]
+[state a]
+type = bindtoroot
+trigger1 = 1
+pos = 0,0
+
+;---------------------[å¯â âπ]
+[State 200, 1];
+type = PlaySnd
+trigger1 = time = 0
+value = 12, 0
+
+[State 200, 1];
+type = PlaySnd
+trigger1 = time = 0
+value = 12, 1
+
+;-----------------------------------
+;------- Normal Finish Helper ------
+;-----------------------------------
+[Statedef 9993]
+ctrl = 0
+anim = 8999
+movetype = A
+
+[State 191, 1]
+Type = PlaySnd
+Trigger1 = !Time
+Value = 12,0
+
+[State 191, 1]
+Type = Pause
+Trigger1 = !Time
+Time = 15
+MoveTime = 15
+
+;-----------------------------------
+;------- Super Finish Helper -------
+;-----------------------------------
+[Statedef 9995]
+ctrl = 0
+anim = 8999
+movetype = A
+
+[State 191, 1]
+Type = Pause
+Trigger1 = !time
+Trigger1 = parent, stateno != 864
+Trigger1 = parent, stateno != 869
+Time = 15
+MoveTime = 15
+
+[State 191, 1]
+Type = PlaySnd
+Trigger1 = !time
+Value = 12,1
+
+[State 9996, BgPalFX]
+type = BGPalFX
+trigger1 = !Time
+time = 60
+add = 0,0,0
+mul = 255,255,255
+sinadd = 100,100,100,120
+invertall = 0
+color = 6
+
+;-----------------------------------
+;------- Hyper Finish Helper -------
+;-----------------------------------
+[Statedef 9996]
+ctrl = 0
+anim = 8999
+movetype = A
+
+[State 191, 1]
+Type = Pause
+Trigger1 = time = 1
+Time = 20
+MoveTime = 20
+
+[State 9996, BgPalFX]
+type = BGPalFX
+trigger1 = !Time
+time = 60
+add = 0,0,0
+mul = 255,255,255
+sinadd = 100,100,100,120
+invertall = 0
+color = 6
+
+[State 191, 1]
+Type = PlaySnd
+Trigger1 = !time
+Value = 12, 1
+Channel = 5
+
+;-----------------------------------------------
+;------- Super Desperation Finish Helper -------
+;-----------------------------------------------
+[Statedef 9997]
+type = A
+ctrl = 0
+anim = 8999
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 7
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+flag2 = invisible
+
+[state a]
+type = bindtoroot
+trigger1 = 1
+pos = 0,0
+
+[State 191, 1]
+Type = Pause
+Trigger1 = time = 1
+Time = 20
+MoveTime = 20
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = !Time
+value = 12, 1
+
+[State 9996, BgPalFX]
+type = BGPalFX
+trigger1 = time % 9 = 0
+trigger1 = time <= 33
+time = 3
+add = 0,0,0
+mul = 255,255,255
+sinadd = 100,100,100,120
+invertall = 0
+color = 6
+
+[State 9996, BgPalFX]
+type = BGPalFX
+trigger1 = time % 9 = 3
+trigger1 = time <= 33
+time = 3
+add = 0,0,0
+mul = 255,255,255
+sinadd = 100,100,100,120
+invertall = 0
+color = 6
+
+[State 9996, BgPalFX]
+type = BGPalFX
+trigger1 = time % 9 = 6
+trigger1 = time <= 33
+time = 3
+add = 0,0,0
+mul = 255,255,255
+sinadd = 100,100,100,120
+invertall = 0
+color = 6
+
+;-------------------------------------------------------------------------------
+[StateDef 50000]
+anim = 8999
+ctrl = 0
+
+[State 50000, SelState]
+type = SelfState
+trigger1 = !ishelper
+value = 0
+
+[State 50000, AssertSpecial]
+type = AssertSpecial
+Trigger1 = 1
+flag = NoShadow
+flag2 = invisible
+
+[State 50000, NotHitBy]
+type = NotHitBy
+Trigger1 = 1
+value = SCA
+
+[State 50000, Posset]
+type = posset
+trigger1 = 1
+x = root,pos X
+y = 9999
+ignorehitpause = 1
+
+[State 50000, Facing]
+type = Turn
+trigger1 = p2dist X < 0
+ignorehitpause = 1
+
+[State 50000, Ctrl]
+type = ctrlset
+trigger1 = 1
+value = 0
+ignorehitpause = 1
+
+;-----------------------------------------------------------------------------
+;êMain Buffer
+;-----------------------------------------------------------------------------
+[State 50000, Deadly Rave]
+type  = VarSet
+triggerall = Root, var(15) > 0 && power >= 3000
+Trigger1 = Root, Command = "Raging Storm '96 SDM"
+Trigger1 = Root, p2dist x >= 0
+var(26) = 6
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(26) > 0
+trigger1 =!(Root,HitPauseTime && var(26) <= 2)
+var(26) = -1
+
+;-------------------------------
+[State 50000, Deadly Rave]
+type  = VarSet
+triggerall = (Root, var(15) = 0 && power >= 1000) || (Root, var(15) > 0 && power >= 1000)
+Trigger1 = Root, Command = "Deadly Rave"
+Trigger1 = Root, p2dist x >= 0
+var(25) = 6
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(25) > 0
+trigger1 =!(Root,HitPauseTime && var(25) <= 2)
+var(25) = -1
+
+;------------------------------
+[State 50000, Raging Storm]
+type  = VarSet
+triggerall = (Root, var(15) = 0 && power >= 1000) || (Root, var(15) > 0 && power >= 1000)
+Trigger1 = Root, Command = "Raging Storm"
+Trigger1 = Root, p2dist x >= 0
+var(24) = 6
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(24) > 0
+trigger1 =!(Root,HitPauseTime && var(24) <= 2)
+var(24) = -1
+
+;------------------------------
+[State 50000, Rashoumon]
+type  = VarSet
+triggerall = (Root, var(15) = 0 && power >= 1000) || (Root, var(15) > 0 && Root, power >= 1000)
+Trigger1 = Root, Command = "Rashoumon"
+Trigger1 = Root, p2dist x >= 0
+var(23) = 6
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(23) > 0
+trigger1 =!(Root,HitPauseTime && var(23) <= 2)
+var(23) = -1
+
+;------------------------------
+[State 50000, Hishou Nichirin Zan (Weak)]
+type  = VarSet
+Trigger1 = Root, Command = "Hishou Nichirin Zan"
+Trigger1 = Root, p2dist x >= 0
+var(22) = 6
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(22) > 0
+trigger1 =!(Root,HitPauseTime && var(22) <= 2)
+var(22) = -1
+
+;------------------------------
+[State 50000, Hishou Nichirin Zan (Strong)]
+type  = VarSet
+Trigger1 = Root, Command = "Hishou Nichirin Zan"
+Trigger1 = Root, p2dist x >= 0
+var(21) = 6
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(21) > 0
+trigger1 =!(Root,HitPauseTime && var(21) <= 2)
+var(21) = -1
+
+;------------------------------
+[State 50000, Reppuken]
+type  = VarSet
+Trigger1 = Root, Command = "Reppuken"
+Trigger1 = Root, p2dist x >= 0
+var(20) = 6
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(20) > 0
+trigger1 =!(Root,HitPauseTime && var(20) <= 2)
+var(20) = -1
+
+;------------------------------
+[State 50000, Double Reppuken]
+type  = VarSet
+Trigger1 = Root, Command = "Double Reppuken"
+Trigger1 = Root, p2dist x >= 0
+var(19) = 6
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(19) > 0
+trigger1 =!(Root,HitPauseTime && var(19) <= 2)
+var(19) = -1
+
+;------------------------------
+[State 50000, Shippuken]
+type  = VarSet
+Trigger1 = Root, Command = "Shippuken"
+Trigger1 = Root, p2dist x >= 0
+var(18) = 6
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(18) > 0
+trigger1 =!(Root,HitPauseTime && var(18) <= 2)
+var(18) = -1
+
+;------------------------------
+[State 50000, Jaenken (Strong)]
+type  = VarSet
+Trigger1 = Root, Command = "Jaenken"
+Trigger1 = Root, p2dist x >= 0
+var(17) = 6
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(17) > 0
+trigger1 =!(Root,HitPauseTime && var(17) <= 2)
+var(17) = -1
+
+;------------------------------
+[State 50000, Jaenken (Weak)]
+type  = VarSet
+Trigger1 = Root, Command = "Jaenken"
+Trigger1 = Root, p2dist x >= 0
+var(16) = 6
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(16) > 0
+trigger1 =!(Root,HitPauseTime && var(16) <= 2)
+var(16) = -1
+
+;------------------------------
+[State 50000, Jyoudan Atemi]
+type  = VarSet
+Trigger1 = Root, Command = "Jyoudan Atemi"
+Trigger1 = Root, p2dist x >= 0
+var(15) = 6
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(15) > 0
+trigger1 =!(Root,HitPauseTime && var(15) <= 2)
+var(15) = -1
+
+;------------------------------
+[State 50000, Chuudan Atemi]
+type  = VarSet
+Trigger1 = Root, Command = "Chuudan Atemi"
+Trigger1 = Root, p2dist x >= 0
+var(14) = 6
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(14) > 0
+trigger1 =!(Root,HitPauseTime && var(14) <= 2)
+var(14) = -1
+
+;------------------------------
+[State 50000, Gedan Atemi]
+type  = VarSet
+Trigger1 = Root, Command = "Gedan Atemi"
+Trigger1 = Root, p2dist x >= 0
+var(13) = 6
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(13) > 0
+trigger1 =!(Root,HitPauseTime && var(13) <= 2)
+var(13) = -1
+
+;------------------------------
+[State 50000, Advance Charging]
+type  = VarSet
+Trigger1 = Root, Command = "Advance Charge"
+Trigger1 = Root, p2dist x >= 0
+var(12) = 5
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(12) > 0
+trigger1 =!(Root,HitPauseTime && var(12) <= 2)
+var(12) = -1
+
+;------------------------------
+[State 50000, Advance Mode]
+type  = VarSet
+Trigger1 = Root, Command = "advance"
+Trigger1 = Root, p2dist x >= 0
+var(11) = 3
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(11) > 0
+trigger1 =!(Root,HitPauseTime && var(11) <= 2)
+var(11) = -1
+
+;------------------------------
+[State 50000, Escape]
+type  = VarSet
+Trigger1 = Root, Command = "esc"
+Trigger1 = Root, p2dist x >= 0
+var(10) = 3
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(10) > 0
+trigger1 =!(Root,HitPauseTime && var(10) <= 2)
+var(10) = -1
+
+;------------------------------
+[State 50000, Move Back]
+type  = VarSet
+Trigger1 = Root, Command = "BB"
+var(9) = 3
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(9) > 0
+trigger1 =!(Root,HitPauseTime && var(9) <= 2)
+var(9) = -1
+
+;------------------------------
+[State 50000, Move Foward]
+type  = VarSet
+Trigger1 = Root, Command = "FF"
+var(8) = 3
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(8) > 0
+trigger1 =!(Root,HitPauseTime && var(8) <= 2)
+var(8) = -1
+
+;------------------------------
+[State 50000, Button X+Y]
+type  = VarSet
+Trigger1 = Root, Command = "longjump"
+var(7) = 3
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(7) > 0
+trigger1 =!(Root,HitPauseTime && var(7) <= 2)
+var(7) = -1
+
+;------------------------------
+[State 50000, Button A+B]
+type  = VarSet
+Trigger1 = Root, Command = "cancel"
+var(6) = 3
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(6) > 0
+trigger1 =!(Root,HitPauseTime && var(6) <= 2)
+var(6) = -1
+
+;------------------------------
+[State 50000, Button Z]
+type  = VarSet
+Trigger1 = Root, Command = "z"
+var(5) = 3
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(5) > 0
+trigger1 =!(Root,HitPauseTime && var(5) <= 2)
+var(5) = -1
+
+;------------------------------
+[State 50000, Button Y]
+type  = VarSet
+Trigger1 = Root, Command = "y"
+var(4) = 3
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(4) > 0
+trigger1 =!(Root,HitPauseTime && var(4) <= 2)
+var(4) = -1
+
+;------------------------------
+[State 50000, Button X]
+type  = VarSet
+Trigger1 = Root, Command = "x"
+var(3) = 3
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(3) > 0
+trigger1 =!(Root,HitPauseTime && var(3) <= 2)
+var(3) = -1
+
+;------------------------------
+[State 50000, Button C]
+type  = VarSet
+Trigger1 = Root, Command = "c"
+var(2) = 3
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(2) > 0
+trigger1 =!(Root,HitPauseTime && var(2) <= 2)
+var(2) = -1
+
+;------------------------------
+[State 50000, Button B]
+type  = VarSet
+Trigger1 = Root, Command = "b"
+var(1) = 3
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(1) > 0
+trigger1 =!(Root,HitPauseTime && var(1) <= 2)
+var(1) = -1
+
+;------------------------------
+[State 50000, Button A]
+type  = VarSet
+Trigger1 = Root, Command = "a"
+var(0) = 3
+
+[State 50000, Buffer Countdown]
+type = VarAdd
+trigger1 = var(0) > 0
+var(0) = -1
+
+;------------------------------
+

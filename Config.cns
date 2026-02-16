@@ -1,0 +1,38 @@
+;-------------------------------------------------------------------------------
+[Statedef 40000]
+anim = 8999
+ctrl = 0
+
+;-----------------------------------------------------------------------------
+; AI settings
+[State 40000, AI Level]
+Type = ParentVarSet
+trigger1 = 1
+var(57) = 8
+;(Please Setting between 1-8)
+
+;---------------------------------------------------------------------------
+[State 40000, AI Response]
+Type = ParentVarSet
+trigger1 = 1
+var(56) = 10
+;(Please Setting between 1-10)
+
+;-------------------------------------------------------------------------------
+[State 40000, MUGEN Version]
+Type = VarSet
+Trigger1 = 1
+var(0) = (2**9 = 4096)
+
+[State 40000, AssertSpecial]
+type = AssertSpecial
+Trigger1 = 1
+flag = NoShadow
+flag2 = invisible
+
+[State 40000, NotHitBy]
+type = NotHitBy
+Trigger1 = 1
+value = SCA,AA,AT,AP
+
+;===============================================================================

@@ -1,0 +1,628 @@
+;---------------------------------------------------------------------------
+;States that are executed when in self's state file (use statedef -3)
+;---------------------------------------------------------------------------
+[Statedef -3]
+;---------------------------------------------------------------------------
+[State -3, Landing Sound]
+type = playSnd
+triggerall = Time = 1
+trigger1 = stateno = 52
+trigger2 = stateno = 107
+trigger3 = stateno = 832
+trigger4 = stateno = 5902
+value = 40,2
+
+[State -3, 2]
+type = playSnd
+triggerall = time = 1
+trigger1 = stateno = [40,45]
+trigger1 = !var(5)
+value = 40,0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Crouch landing detection
+[State -3, 5]; Crouch landing detection
+type = varset
+Trigger1 = !Time
+Trigger1 = stateno = 10
+Trigger2 = prevStateNo = [100,102]
+trigger3 = stateno = [44,45]
+v = 5
+value = 2
+
+[State -3, 5]; Crouch landing detection
+type = varset
+trigger1 = stateno = 52
+trigger1 = !Time
+v = 5
+value = 0
+
+; Jump landing detection
+[State -3, 5]; Jump landing detection
+type = varset
+trigger1 = !var(59)
+trigger1 = stateno = 40
+trigger1 = command != "holdup"
+trigger2 = stateno = [42,45]
+v = 4
+value = 1
+
+[State -3, 5]; Jump landing detection
+type = varset
+trigger1 = !var(59)
+trigger1 = stateno = 40
+trigger1 = command = "holdup"
+trigger2 = stateno = [40,41]
+v = 4
+value = 0
+
+[State -3, 5]
+type = velset
+trigger1 = stateno = 50
+trigger1 = anim = 42
+trigger1 = time = 1
+trigger1 = var(5) >= 1
+x = 5
+
+[State -3, 5]
+type = velset
+trigger1 = stateno = 50
+trigger1 = anim = 43
+trigger1 = time = 1
+trigger1 = var(5) >= 1
+x = -5
+
+[State -3, 5]; Jump landing
+type = veladd
+trigger1 = stateno = 50
+trigger1 = time = 1
+trigger1 = var(4) = 1
+y = 3
+
+[State -3, 5]
+type = AfterImage
+trigger1 = stateno = 50
+trigger1 = time = 1
+trigger1 = var(5) >= 1
+time = 10
+trans = add1
+timegap = 1
+framegap = 2
+length = 8
+palbright = 12,12,12
+palcontrast = 225,225,225
+palpostbright = 0,0,0
+paladd = 0,0,0
+palmul = 1,1,1
+
+; AI optimization code 3: Enemy Size Detector ----------------------------------
+[State -3, VERY Big Enemy]
+type = Varset
+trigger1 = var(59) > 0
+Trigger1 = var(25) != 4
+trigger1 = Enemy, Const(size.head.pos.y) < -120
+var(25) = 4
+
+[State -3, Big Enemy]
+type = Varset
+triggerAll = var(59) > 0
+TriggerAll = var(25) != 3
+trigger1 = Enemy, Const(size.head.pos.y) = [-120,-110]
+var(25) = 3
+
+[State -3, Medium&Default Enemy]
+type = Varset
+trigger1 = var(59) > 0
+Trigger1 = var(25) != 2
+trigger1 = Enemy, Const(size.head.pos.y) = [-110,-90]
+trigger2 = Enemy, Const(size.head.pos.y) = 0
+var(25) = 2
+
+[State -3, Small Enemy]
+type = Varset
+trigger1 = var(59) > 0
+Trigger1 = var(25) != 1
+trigger1 = Enemy, Const(size.head.pos.y) = [-90,-70]
+var(25) = 1
+
+[State -3, VERY Small Enemy]
+type = Varset
+trigger1 = var(59) > 0
+Trigger1 = var(25) = 1
+trigger1 = Enemy, Const(size.head.pos.y) = [-70,-1]
+var(25) = 0
+
+;AI optimization code 4: "In the Enemy's back" Detector ------------------------
+[State -3, In Enemy's Back]
+type = Varset
+TriggerAll = var(59) > 0
+TriggerAll = !var(28)
+Trigger1 = Enemy, p2dist x < 0
+Trigger2 = enemynear(var(58)),MoveType = H
+var(28) = 1
+
+[State -3, NOT In Enemy's Back]
+type = Varset
+Trigger1 = var(59) > 0
+Trigger1 = var(28)
+Trigger1 = Enemy, p2dist x > 0
+Trigger1 = enemynear(var(58)),MoveType != H
+var(28) = 0
+
+;AI optimization code 6: Atemi Nage Optimizer -----------------------------------------
+[State -3, Atemi 1 - a ]
+type = Varset
+triggerall = !var(30)
+triggerall = var(59) > 0
+trigger1 = enemy,hitdefattr = A,NA && enemy,vel y < 0
+trigger2 = enemy,hitdefattr = A,SA && enemy,vel y < -4
+trigger3 = p2dist x < 0
+var(30) = 1
+
+[State -3, Atemi 1 - b ]
+type = Varset
+triggerall = var(30)
+triggerall = var(59) > 0
+trigger1 = enemynear(var(58)),movetype != A
+trigger2 = enemynear(var(58)),statetype != A
+var(30) = 0
+
+[State -3, Atemi 2 - a]
+type = VarAdd
+trigger1 = var(59) > 0
+trigger1 = enemynear(var(58)),hitdefattr = SCA,NA,SA,HA
+var(31) = 1
+ignorehitpause = 1
+
+[State -3, Atemi 2 - b]
+type = Varset
+trigger1 = var(31)
+trigger1 = var(59) > 0
+trigger1 = enemynear(var(58)),hitdefattr != SCA,NA,SA,HA
+var(31) = 0
+
+;Out of corner code ------------------------------------------------------------
+[State -3 Safety]
+Type = width
+Trigger1 = enemynear(var(58)),StateType != S
+Trigger1 = enemynear(var(58)),StateType != C
+Trigger1 = enemynear(var(58)),MoveType = H
+Trigger2 = enemynear(var(58)),StateNo = 5120
+edge = 15,0
+ignorehitpause = 1
+
+;-------------------------------------------------------------------------------
+[State -3, Dodge limit ]
+type = Varset
+triggerall = var(59) > 0
+trigger1 = !enemy,numproj
+trigger1 = enemy,p2dist x > 10
+trigger1 = enemynear(var(58)),movetype != A
+var(19) = 0
+
+;Reduce Speed when near to corner ----------------------------------------------
+[State -3, Slow]
+type = VelSet
+trigger1 = FrontEdgeDist < 10 && Vel x > 0.1
+x = 0.1
+
+;-------------------------------------------------------------------------------
+[State -3, Front corner fix]
+type = Width
+triggerall = numenemy
+trigger1 = facing != enemynear(var(58)),facing
+trigger1 = movetype != H
+edge = 8,0
+ignorehitpause = 1
+
+;-------------------------------------------------------------------------------
+[State -3]
+type = AttackDist
+TriggerAll = var(59) > 0
+TriggerAll = var(57) > 6
+Trigger1 = EnemyNear(var(58)),StateType = A
+value = 0
+
+;AI Randomizer ----------------------------------------------------------------
+[State -3, Random AI]
+type = VarRandom
+trigger1 = gametime%900 = 0
+trigger1 = var(59) > 0
+v = 53
+range = 0,3
+ignorehitpause = 1
+
+[State -3, Random AI]
+type = VarSet
+trigger1 = var(53) = 1
+trigger1 = var(59) > 0
+var(53) = 0
+ignorehitpause = 1
+
+;Increase Defensive Power when life < 50% --------------------------------------
+[State -3,def up]
+type = DefenceMulSet
+trigger1 = !var(59)
+trigger1 = Life > LifeMax/2
+value = 1+.1
+ignorehitpause = 1
+
+[State -3,def up]
+type = DefenceMulSet
+trigger1 = var(59) > 0
+trigger1 = Life > LifeMax/2
+value = 1-.1
+ignorehitpause = 1
+
+[State -3,def up]
+type = DefenceMulSet
+trigger1 = !var(59)
+trigger1 = Life <= LifeMax/2
+value = ifelse(life <= LifeMax/4,.7,.8)
+ignorehitpause = 1
+
+[State -3,def up]
+type = DefenceMulSet
+trigger1 = var(59) > 0
+trigger1 = Life <= LifeMax/2
+value = ifelse(life <= LifeMax/4,.7,.8)
+ignorehitpause = 1
+
+;AI Guard detector --------------------------------------------------------------------
+[State -3, enemy guard]
+type = VarAdd
+trigger1 = var(59) > 0
+trigger1 = var(52) < 60
+trigger1 = enemynear(var(58)),command = "holdback"
+trigger1 = p2Bodydist x < 100
+trigger1 = enemynear(var(58)),MoveType != H
+var(52) = 1
+ignorehitpause = 1
+
+[State -3, enemy guard]
+type = VarSet
+trigger1 = var(52) > 60
+var(52) = 60
+ignorehitpause = 1
+
+[State -3, enemy guard]
+type = Varadd
+trigger1 = var(52)
+trigger1 = enemynear(var(58)),command != "holdback"
+var(52) = -1
+ignorehitpause = 1
+
+[State -3, enemy guard]
+type = VarSet
+trigger1 = var(52) < 0
+trigger2 = enemynear(var(58)),command = "holdfwd"
+trigger2 = var(52) > 0
+var(52) = 0
+ignorehitpause = 1
+
+;-------------------------------------------------------------------------------
+[State -3, ���~�b�^�[]
+Type = VarSet
+Trigger1 = var(57) > 8
+Trigger2 = Var(56) > 10
+var(57) = 0
+
+[State -3, �������x����]
+Type = VarSet
+Trigger1 = var(56) > var(57) + 2
+var(56) = var(57) + 2
+
+[State -3, ���~�b�^�[]
+Type = VarSet
+Trigger1 = var(57) != 8
+var(57) = 8
+
+[State -3, ���~�b�^�[]
+Type = VarSet
+Trigger1 = var(56) != 10
+var(56) = 10
+
+;-------------------------------------------------------------------------------
+[State -3, VarSet]
+Type = VarSet
+Trigger1 = NumEnemy = 1
+Trigger2 = NumEnemy = 2
+Trigger2 = EnemyNear,Life > 0
+var(58) = 0
+IgnoreHitPause = 1
+SuperMoveTime = 9999
+PauseMoveTime = 9999
+
+[State -3, VarSet]
+Type = VarSet
+Trigger1 = NumEnemy > 1
+Trigger1 = Enemynear,Life = 0
+var(58) = 1
+IgnoreHitPause = 1
+SuperMoveTime = 9999
+PauseMoveTime = 9999
+
+; FIX zzzasd throw bug --------------------------------------------------------
+[State -3, zzzasd bugfix]
+type = ChangeAnim
+trigger1 = StateNo = 812
+trigger1 = Anim = 200
+value = 306
+ignorehitpause = 1
+
+;-------------------------------------------------------------------------------
+[State -3 Win FX]
+type = BgPalfx
+trigger1 = matchover
+trigger1 = winko
+trigger1 = p2movetype = H
+mul = 250,250,250
+ignorehitpause = 1
+time = 900
+color = 0
+
+;===========================================================================
+;AI
+;===========================================================================
+[State -3, AI Check Helper 1]
+Type = Helper
+TriggerAll = !var(59)
+Trigger1 = !NumHelper(30000+id)
+Trigger1 = !IsHelper
+Trigger1 = Roundstate < 2 && Alive
+Trigger1 = !Ctrl && Stateno = 0
+Helpertype = normal
+Name = "AI"
+Stateno = 30000
+ID = 30000+id
+Pos = 0,0
+Keyctrl = 1
+Pausemovetime = 9999999
+Supermovetime = 9999999
+Persistent = 0
+
+[State -3, Config Check Helper]
+Type = Helper
+Trigger1 = !Numhelper(40000)
+Trigger1 = !Ishelper
+Trigger1 = Alive
+Helpertype = normal
+Name = "Config"
+Stateno = 40000
+ID = 40000
+Postype = p1
+Pos =  0,9999
+Keyctrl = 0
+Pausemovetime = 2147483647
+Supermovetime = 2147483647
+
+[State -3, Command Helper Check 1]
+type = helper
+Trigger1 = !NumHelper(50000)
+Trigger1 = !Ishelper
+Trigger1 = Alive
+Trigger1 = RoundState < 3
+Helpertype = normal
+Name = "Command Helper"
+Stateno = 50000
+ID = 50000
+Postype = P1
+Pos = 0,9999
+Keyctrl = 1
+
+[State -3, Command Helper Check 2]
+type = Changestate
+Trigger1 = Ishelper(50000)
+Trigger1 = StateNo != 50000
+value = 50000
+ignorehitpause = 1
+
+[State -3, AI Check Helper 2]
+Type = Changestate
+TriggerAll = Ishelper
+Trigger1 = Ishelper(30000+root,id)
+Trigger1 = Stateno != 30000
+Value = 30000
+
+;===========================================================================
+;                               AI�ݒ��L�q
+;===========================================================================
+[State -3,AI]
+type = varset
+triggerall = !ishelper || isHelper(30000+id)
+triggerall = !var(59)
+Triggerall = RoundState = [1,2]
+trigger1 = Command = "AI0"||Command = "AI1"||Command = "AI2"||Command = "AI3"
+trigger2 = Command = "AI4"||Command = "AI5"||Command = "AI6"||Command = "AI7"
+trigger3 = Command = "AI8"||Command = "AI9"||Command = "AI10"||Command = "AI11"
+trigger4 = Command = "AI12"||Command = "AI13"||Command = "AI14"||Command = "AI15"
+trigger5 = Command = "AI16"||Command = "AI17"||Command = "AI18"||Command = "AI19"
+trigger6 = Command = "AI20"||Command = "AI21"||Command = "AI22"||Command = "AI23"
+trigger7 = Command = "AI24"||Command = "AI25"||Command = "AI26"||Command = "AI27"
+trigger8 = Command = "AI28"||Command = "AI29"||Command = "AI30"||Command = "AI31"
+trigger9 = Command = "AI32"||Command = "AI33"||Command = "AI34"||Command = "AI35"
+trigger10 = Command = "AI36"||Command = "AI37"||Command = "AI38"||Command = "AI39"
+trigger11 = Command = "AI40"||Command = "AI41"||Command = "AI42"||Command = "AI43"
+trigger12 = Command = "AI44"||Command = "AI45"||Command = "AI46"||Command = "AI47"
+trigger13 = Command = "AI48"||Command = "AI49"||Command = "AI50"
+trigger14 = NumHelper(30000+id)
+trigger14 = Helper(30000+id),var(59)
+trigger14 = Helper(30000+id),time > 5
+Trigger15 = var(33) = 1
+var(59) = 10
+IgnoreHitPause = 1
+
+[State -3, AI]
+Type = VarSet
+TriggerAll = var(59) = 1
+Trigger1 = RoundState = 4
+Trigger2 = Win = 1
+Trigger3 = Lose = 1
+Trigger4 = DrawGame = 1
+V = 59
+Value = -1
+
+[State -3, AI]
+Type = VarSet
+TriggerAll = var(59) = -1
+Trigger1 = RoundState = 2
+V = 59
+Value = 1
+
+[State -3, AI 1]
+type = Varset
+TriggerAll = !ishelper || isHelper(30000+id)
+TriggerAll = ((!var(59)) && (RoundState != 3))
+Trigger1 = command = "AI_1"
+Trigger2 = command = "AI_2"
+Trigger3 = command = "AI_3"
+Trigger4 = command = "AI_4"
+Trigger5 = command = "AI_5"
+Trigger6 = command = "AI_6"
+Trigger7 = command = "AI_7"
+Trigger8 = command = "AI_8"
+Trigger9 = command = "AI_9"
+Trigger10 = command = "AI_10"
+var(33) = 1
+Ignorehitpause = 1
+
+;=================================AI�N���w���p�[================================
+[Statedef 30000]
+anim = 0
+ctrl = 0
+
+[State 30000, AssertSpecial]
+type = AssertSpecial
+Trigger1 = 1
+flag = NoShadow
+flag2 = invisible
+
+[State 30000, NotHitBy]
+type = NotHitBy
+Trigger1 = 1
+value = SCA
+
+[State 30000, �ԈႢ�Ŗ{�̂������痧���ֈڍs]
+type=selfstate
+trigger1=!ishelper
+value=0
+
+[State 30000, Turn]
+type = Turn
+Trigger1 = Facing*ifelse((EnemyNear,Pos X-Pos X)>=0,1,-1) < 0
+IgnoreHitPause = 1
+supermovetime = 99999999
+pausemovetime = 99999999
+
+[State 30000, �v���C���[����]
+type = VarSet
+trigger1 = command = "up" && root,command = "up"
+trigger2 = command = "down" && root,command = "down"
+trigger3 = command = "back" && root,command = "back"
+trigger4 = command = "fwd" && root,command = "fwd"
+trigger5 = command = "a" && root,command = "a"
+trigger6 = command = "b" && root,command = "b"
+trigger7 = command = "c" && root,command = "c"
+trigger8 = command = "x" && root,command = "x"
+trigger9 = command = "y" && root,command = "y"
+trigger10 = command = "z" && root,command = "z"
+trigger11 = command = "start" && root,command = "start"
+trigger12=(root,power=root,powermax)*(enemynear,power=enemynear,powermax)
+trigger13=!numenemy
+var(59) = -1
+
+[State 30000, ������������]
+Type = DestroySelf
+triggerAll = isHelper
+Trigger1 = root,var(59) || var(59) = -1
+trigger2 = command = "up" && root,command = "up"
+trigger3 = command = "down" && root,command = "down"
+trigger4 = command = "back" && root,command = "back"
+trigger5 = command = "fwd" && root,command = "fwd"
+trigger6 = command = "a" && root,command ="a"
+trigger7 = command = "b" && root,command ="b"
+trigger8 = command = "c" && root,command ="c"
+trigger9 = command = "x" && root,command = "x"
+trigger10 = command = "y" && root,command = "y"
+trigger11 = command = "z" && root,command = "z"
+trigger12 = command = "start" && root,command = "start"
+
+[State 30000, �t���OON]
+type = VarSet
+triggerall = var(59) != -1
+trigger1 = root,command = "up"
+trigger2 = root,command = "down"
+trigger3 = root,command = "back"
+trigger4 = root,command = "fwd"
+trigger5 = root,command = "a"
+trigger6 = root,command = "b"
+trigger7 = root,command = "c"
+trigger8 = root,command = "x"
+trigger9 = root,command = "y"
+trigger10 = root,command = "z"
+trigger11 = root,command = "start"
+var(59) = 1
+
+;-------------------------------------------------------------------------------
+[Statedef 40000]
+anim = 8999
+ctrl = 0
+
+[State 40000,]
+Type = VarSet
+trigger1 = 1
+var(57) = 8
+
+[State 40000,]
+Type = VarSet
+trigger1 = 1
+var(56) = 10
+
+[State 6000]
+type = AssertSpecial
+Trigger1 = 1
+flag = NoShadow
+flag2 = invisible
+
+[State 6000]
+type = NotHitBy
+Trigger1 = 1
+value = SCA,AA,AT,AP
+
+;-------------------------------------------------------------------------------
+[State -3,]
+type = varset
+triggerall = var(59) > 0
+trigger1 = stateno = 100 || stateno = 1251
+var(48) = 1
+
+[State -3,qmr]
+type = varset
+triggerall = var(48)
+trigger1 = !var(15)
+trigger2 = (stateno = [120,155]) || (stateno = [5000,5270])
+trigger3 = enemynear(var(58)),statetype = L
+trigger4 = enemynear(var(58)),movetype = A
+trigger5 = enemynear(var(58)),stateno = [120,159]
+trigger6 = enemynear(var(58)),ctrl = 1
+trigger7 = (p2stateno = [5400,5410]) && p2movetype = I || p2stateno = 52000 && p2movetype = I && enemynear(var(58)),authorname = "jin"
+trigger8 = roundstate != 2
+var(48) = 0
+
+;-------------------------------------------------------------------------------
+[State -3, ]
+Type = VarSet
+triggerall = var(59) > 0
+trigger1 = 1
+fvar(22) = 0
+
+;�s��������
+[State -3, ]
+Type = VarSet
+triggerall = var(59) > 0
+trigger1 = enemynear(var(58)),stateno = [5200,5210]
+trigger2 = enemynear(var(58)),stateno = 770
+trigger2 = enemynear(var(58)),authorname = "ahuron"
+fvar(22) = 1
+
+;-------------------------------------------------------------------------------
